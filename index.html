@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Valentine</title>
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  color:white;
+  overflow:hidden;
+}
+.slide{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+.hidden{display:none;}
+h1{font-size:2.5rem;margin:10px;}
+h2{font-size:1.5rem;}
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:30px;
+  background:#fff;
+  color:#ff4d6d;
+  font-size:1.1rem;
+  cursor:pointer;
+  margin-top:20px;
+}
+.heart{
+  font-size:80px;
+  cursor:pointer;
+  animation:beat 1s infinite;
+}
+@keyframes beat{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.2);}
+}
+.love-text{
+  font-size:2rem;
+  margin-top:15px;
+  display:none;
+}
+.flower{
+  position:absolute;
+  top:-50px;
+  font-size:24px;
+  animation:fall linear infinite;
+}
+@keyframes fall{
+  to{transform:translateY(110vh);}
+}
+.qr{
+  width:220px;
+  margin-top:20px;
+  border-radius:20px;
+  background:white;
+  padding:10px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="slide1" class="slide">
+  <h1>Happy Valentine’s Day ❤️</h1>
+  <h2>To my forever ♾️</h2>
+
+  <div class="heart" onclick="heartPop()">❤️</div>
+
+  <div style="font-size:1.8rem;margin-top:10px;">
+    SK ❤️ REV
+  </div>
+
+  <button onclick="nextSlide()">Click for a Surprise 💝</button>
+
+  <div class="love-text" id="loveText">I Love You ❤️</div>
+</div>
+
+<div id="slide2" class="slide hidden">
+  <h1>For You Rev 💖</h1>
+  <p>I dedicated these songs only for you 🎶</p>
+  <img src="qr.png" class="qr">
+  <p>Scan me & feel my love 😘</p>
+</div>
+
+<script>
+function heartPop(){
+  document.getElementById("loveText").style.display="block";
+  for(let i=0;i<25;i++){
+    let f=document.createElement("div");
+    f.className="flower";
+    f.innerHTML="🌸";
+    f.style.left=Math.random()*100+"vw";
+    f.style.animationDuration=3+Math.random()*3+"s";
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),6000);
+  }
+}
+
+function nextSlide(){
+  document.getElementById("slide1").classList.add("hidden");
+  document.getElementById("slide2").classList.remove("hidden");
+}
+</script>
+
+</body>
+</html>
